@@ -11,17 +11,20 @@ function render(data){
  const completedTopics=new Set(Object.values(skillProgress).flatMap(x=>Array.isArray(x.completedTopics)?x.completedTopics:[]));
  let completed=0;
  for(const [g,topics] of Object.entries(groups)) completed+=topics.filter(t=>completedTopics.has(t)).length;
- let practicedObjectives=0,trackedObjectives=0;
+ let practicedObjectives=0,weightedProgress=0;
+ const completionBySkill={};
  for(const [g,topics] of Object.entries(groups)){
    const p=skillProgress[g]||{};
    const done=Array.isArray(p.completedTopics)?p.completedTopics:[];
-   const active=Array.isArray(p.inProgressTopics)?p.inProgressTopics:[];
-   const practiced=new Set(sessions.filter(x=>x.skill===g).flatMap(x=>Array.isArray(x.topics)?x.topics:[])).size;
-   practicedObjectives+=practiced;
    const verified=topics.filter(t=>done.includes(t)).length;
-   trackedObjectives+=Math.min(topics.length,Math.max(verified,practiced,active.length));
+   const calculated=topics.length?verified/topics.length*100:0;
+   const recorded=Number(p.completionPercent);
+   const percent=Number.isFinite(recorded)?Math.max(0,Math.min(100,recorded)):calculated;
+   completionBySkill[g]=percent;
+   weightedProgress+=percent*topics.length/100;
+   practicedObjectives+=new Set(sessions.filter(x=>x.skill===g).flatMap(x=>Array.isArray(x.topics)?x.topics:[])).size;
  }
- const overallPct=total?Math.round(trackedObjectives/total*100):0;
+ const overallPct=total?Math.round(weightedProgress/total*1000)/10:0;
  const hours=sessions.reduce((sum,x)=>sum+n(x.minutes),0)/60;
  const durationRecorded=sessions.some(x=>x.minutes!==null&&x.minutes!==undefined&&x.minutes!=='');
  const scoreValues=sessions.flatMap(x=>Array.isArray(x.exerciseResults)?x.exerciseResults.map(e=>n(e.score)):x.score!==null&&x.score!==undefined&&x.score!==''?[n(x.score)]:[]);
@@ -36,17 +39,16 @@ function render(data){
  document.getElementById('hours').title=durationRecorded?'Sum of recorded study duration':'Study duration has not been recorded';
  document.getElementById('progress').value=overallPct/100;
  document.getElementById('progress').style.accentColor=progressColor(overallPct);
- document.getElementById('stats').textContent=trackedObjectives+' / '+total+' learning objectives in progress across all skills • '+completed+' verified complete • '+sessions.length+' sessions • '+(durationRecorded?hours.toFixed(1)+' hours recorded':'study duration not recorded');
+ document.getElementById('stats').textContent='Weighted across all '+Object.keys(groups).length+' skill areas • '+completed+' curriculum topics verified • '+sessions.length+' sessions • '+(durationRecorded?hours.toFixed(1)+' hours recorded':'study duration not recorded');
  document.getElementById('bars').innerHTML=Object.entries(groups).map(([g,topics])=>{
    const p=skillProgress[g]||{};
    const done=Array.isArray(p.completedTopics)?p.completedTopics:[];
-   const inProgress=Array.isArray(p.inProgressTopics)?p.inProgressTopics:[];
    const verified=topics.filter(t=>done.includes(t)).length;
-   const practiced=new Set(sessions.filter(x=>x.skill===g).flatMap(x=>Array.isArray(x.topics)?x.topics:[])).size;
-   const progressCount=Math.min(topics.length,Math.max(verified,practiced,inProgress.length));
-   const percent=Math.round(progressCount/topics.length*100);
-   const label=verified?verified+'/'+topics.length+' verified':practiced?practiced+' practice objectives':inProgress.length?'In progress':'0%';
-   return '<div class="barrow"><span>'+esc(g)+'</span><div class="track"><i style="width:'+percent+'%;background:'+progressColor(percent)+'"></i></div><b title="'+esc(inProgress.join(', '))+'">'+label+'</b></div>';
+   const percent=Math.round((completionBySkill[g]||0)*10)/10;
+   const lessonNote=Number.isFinite(Number(p.lessonsPracticed))&&Number.isFinite(Number(p.lessonsTotal))?' · '+p.lessonsPracticed+'/'+p.lessonsTotal+' lessons':'';
+   const tip=g+': '+percent+'% course completion ('+verified+'/'+topics.length+' verified curriculum topics)'+lessonNote+(p.note?' · '+p.note:'');
+   const width=percent===0?2:percent;
+   return '<div class="barrow"><span>'+esc(g)+'</span><div class="track" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><i style="width:'+width+'%;background:'+progressColor(percent)+'"></i></div><b title="'+esc(tip)+'">'+percent+'%'+(lessonNote?lessonNote:'')+'</b></div>';
  }).join('');
  const months=['2026-11','2026-12','2027-01','2027-02','2027-03'];
  const monthNames=['Nov','Dec','Jan','Feb','Mar'];
@@ -70,7 +72,10 @@ function render(data){
    const done=Array.isArray(p.completedTopics)?p.completedTopics:[];
    const inProgress=Array.isArray(p.inProgressTopics)?p.inProgressTopics:[];
    const details=document.createElement('details');details.open=g==='Excel';
-   const summary=document.createElement('summary');summary.textContent=g+' — '+done.length+'/'+topics.length+' verified';details.append(summary);
+   const summary=document.createElement('summary');
+   const skillPct=Math.round((completionBySkill[g]||0)*10)/10;
+   summary.textContent=g+' — '+skillPct+'% completion ('+done.length+'/'+topics.length+' verified)'+(p.lessonsPracticed!==undefined?' · '+p.lessonsPracticed+'/'+p.lessonsTotal+' lessons':'');
+   details.append(summary);
    topics.forEach(topic=>{
      const label=document.createElement('label');
      const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.disabled=true;checkbox.checked=done.includes(topic);checkbox.style.accentColor=checkbox.checked?progressColor(100):'#94a3b8';
