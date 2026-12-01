@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T06:57:28.246Z",
+  "updatedAt": "2026-12-01T07:10:06.668Z",
   "sessions": [
     {
       "id": "2026-11-30-day-1",
@@ -8,23 +8,66 @@
       "day": 1,
       "skill": "Excel",
       "minutes": null,
-      "score": null,
+      "score": 89.28571428571429,
       "topics": [
-        "Actual versus budget comparison",
-        "Budget variance and variance percentage",
-        "2027 budget increase scenarios"
+        "Variance calculation",
+        "Variance percentage",
+        "Mixed references",
+        "Basic aggregation functions",
+        "COUNT functions",
+        "Nested IF"
       ],
       "completedTopics": [],
       "inProgressTopics": [
-        "Department-level budget variance analysis"
+        "Fundamentals and references",
+        "Basic and logical formulas",
+        "SUMIFS and COUNTIFS"
       ],
       "practice": "Built a department comparison table with Actual, Budget, Variance, Variance %, 2027 Budget, and 5%, 10%, 15%, and 20% budget increase scenarios.",
       "independentPractice": null,
-      "journal": "Day 1: Practiced an Excel budget analysis layout and compared departments using actuals, budget, variance, and variance percentage. Explored 2027 budget scenarios at 5%, 10%, 15%, and 20%. Study duration and assessment score were not captured.",
-      "next": "Continue Excel budget variance practice; record study minutes and an assessment score when available.",
+      "journal": "Day 1 Excel practice: Variance calculation 100%; variance percentage 100% after guidance; mixed references 25% on first attempt and 100% after correction; basic aggregation 100%; COUNT functions 100%; Nested IF practical results 100%. Average across the seven scored practice results is 89.3%. Independent final assessment is pending. Study duration was not captured.",
+      "next": "Complete the independent final assessment and record study duration.",
       "blockers": [
         "Study duration not recorded",
-        "No assessment score recorded"
+        "Independent final assessment pending"
+      ],
+      "scoreType": "Average of the 7 scored practice results; independent final assessment pending",
+      "exerciseResults": [
+        {
+          "name": "Variance calculation",
+          "attempt": "Initial",
+          "score": 100
+        },
+        {
+          "name": "Variance percentage",
+          "attempt": "After guidance",
+          "score": 100
+        },
+        {
+          "name": "Mixed references",
+          "attempt": "First attempt",
+          "score": 25
+        },
+        {
+          "name": "Mixed references",
+          "attempt": "Corrected attempt",
+          "score": 100
+        },
+        {
+          "name": "Basic aggregation functions",
+          "attempt": "Practice",
+          "score": 100
+        },
+        {
+          "name": "COUNT functions",
+          "attempt": "Practice",
+          "score": 100
+        },
+        {
+          "name": "Nested IF practical results",
+          "attempt": "Practice",
+          "score": 100
+        }
       ]
     }
   ],
@@ -33,9 +76,11 @@
       "status": "in_progress",
       "completedTopics": [],
       "inProgressTopics": [
-        "Department-level budget variance analysis"
+        "Fundamentals and references",
+        "Basic and logical formulas",
+        "SUMIFS and COUNTIFS"
       ],
-      "note": "Day 1 practice recorded; no assessment result was available to verify topic completion."
+      "note": "Six practice objectives recorded; the independent final assessment is pending."
     }
   }
 }
