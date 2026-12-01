@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01T00:00:00Z",
+  "sessions": [
+    {
+      "id": "2026-11-30-day-1",
+      "date": "2026-11-30",
+      "day": 1,
+      "skill": "Excel",
+      "minutes": null,
+      "score": null,
+      "topics": [
+        "Actual versus budget comparison",
+        "Budget variance and variance percentage",
+        "2027 budget increase scenarios"
+      ],
+      "completedTopics": [],
+      "inProgressTopics": [
+        "Department-level budget variance analysis"
+      ],
+      "practice": "Built a department comparison table with Actual, Budget, Variance, Variance %, 2027 Budget, and 5%, 10%, 15%, and 20% budget increase scenarios.",
+      "independentPractice": null,
+      "journal": "Day 1: Practiced an Excel budget analysis layout and compared departments using actuals, budget, variance, and variance percentage. Explored 2027 budget scenarios at 5%, 10%, 15%, and 20%. Study duration and assessment score were not captured.",
+      "next": "Continue Excel budget variance practice; record study minutes and an assessment score when available.",
+      "blockers": [
+        "Study duration not recorded",
+        "No assessment score recorded"
+      ]
+    }
+  ],
+  "skillProgress": {
+    "Excel": {
+      "status": "in_progress",
+      "completedTopics": [],
+      "inProgressTopics": [
+        "Department-level budget variance analysis"
+      ],
+      "note": "Day 1 practice recorded; no assessment result was available to verify topic completion."
+    }
+  }
+}
