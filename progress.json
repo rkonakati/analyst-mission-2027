@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T07:10:06.668Z",
+  "updatedAt": "2026-12-01T07:12:42.113Z",
   "sessions": [
     {
       "id": "2026-11-30-day-1",
@@ -31,7 +31,7 @@
         "Study duration not recorded",
         "Independent final assessment pending"
       ],
-      "scoreType": "Average of the 7 scored practice results; independent final assessment pending",
+      "scoreType": "Average across 7 practice exercise results; independent final assessment pending",
       "exerciseResults": [
         {
           "name": "Variance calculation",
@@ -68,7 +68,8 @@
           "attempt": "Practice",
           "score": 100
         }
-      ]
+      ],
+      "finalAssessment": "pending"
     }
   ],
   "skillProgress": {
