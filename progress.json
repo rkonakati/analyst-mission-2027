@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T07:12:42.113Z",
+  "updatedAt": "2026-12-01T07:24:07.252Z",
   "sessions": [
     {
       "id": "2026-11-30-day-1",
       "date": "2026-11-30",
       "day": 1,
       "skill": "Excel",
-      "minutes": null,
+      "minutes": 42,
       "score": 89.28571428571429,
       "topics": [
         "Variance calculation",
@@ -25,10 +25,10 @@
       ],
       "practice": "Built a department comparison table with Actual, Budget, Variance, Variance %, 2027 Budget, and 5%, 10%, 15%, and 20% budget increase scenarios.",
       "independentPractice": null,
-      "journal": "Day 1 Excel practice: Variance calculation 100%; variance percentage 100% after guidance; mixed references 25% on first attempt and 100% after correction; basic aggregation 100%; COUNT functions 100%; Nested IF practical results 100%. Average across the seven scored practice results is 89.3%. Independent final assessment is pending. Study duration was not captured.",
-      "next": "Complete the independent final assessment and record study duration.",
+      "journal": "Day 1 Excel: 5 of 8 lessons practiced (62.5% coverage) in 42 minutes. Variance calculation 100%; variance percentage 100% after guidance; mixed references 25% on first attempt and 100% after correction; basic aggregation 100%; COUNT functions 100%; Nested IF practical results 100%. Average across the seven scored practice results is 89.3%. Independent final assessment is pending. Learning blocker: writing unfamiliar formulas independently.",
+      "next": "Complete the independent final assessment and practice writing unfamiliar formulas independently.",
       "blockers": [
-        "Study duration not recorded",
+        "Writing unfamiliar formulas independently",
         "Independent final assessment pending"
       ],
       "scoreType": "Average across 7 practice exercise results; independent final assessment pending",
@@ -69,7 +69,10 @@
           "score": 100
         }
       ],
-      "finalAssessment": "pending"
+      "finalAssessment": "pending",
+      "lessonsPracticed": 5,
+      "lessonsTotal": 8,
+      "lessonCoveragePercent": 62.5
     }
   ],
   "skillProgress": {
@@ -81,7 +84,50 @@
         "Basic and logical formulas",
         "SUMIFS and COUNTIFS"
       ],
-      "note": "Six practice objectives recorded; the independent final assessment is pending."
+      "completionPercent": 62.5,
+      "lessonsPracticed": 5,
+      "lessonsTotal": 8,
+      "note": "Day 1 course record: 5 of 8 lessons practiced; final assessment pending."
+    },
+    "Tableau": {
+      "status": "not_started",
+      "completedTopics": [],
+      "inProgressTopics": [],
+      "completionPercent": 0,
+      "lessonsPracticed": 0,
+      "lessonsTotal": 6
+    },
+    "Power BI": {
+      "status": "not_started",
+      "completedTopics": [],
+      "inProgressTopics": [],
+      "completionPercent": 0,
+      "lessonsPracticed": 0,
+      "lessonsTotal": 7
+    },
+    "SQL": {
+      "status": "not_started",
+      "completedTopics": [],
+      "inProgressTopics": [],
+      "completionPercent": 0,
+      "lessonsPracticed": 0,
+      "lessonsTotal": 8
+    },
+    "Python": {
+      "status": "not_started",
+      "completedTopics": [],
+      "inProgressTopics": [],
+      "completionPercent": 0,
+      "lessonsPracticed": 0,
+      "lessonsTotal": 6
+    },
+    "Statistics and AI": {
+      "status": "not_started",
+      "completedTopics": [],
+      "inProgressTopics": [],
+      "completionPercent": 0,
+      "lessonsPracticed": 0,
+      "lessonsTotal": 7
     }
   }
 }
